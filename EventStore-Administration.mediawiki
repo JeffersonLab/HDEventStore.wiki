@@ -4,13 +4,15 @@ This page describes procedures used in administering an EventStore installation.
 
 == Configuration == 
 
+'''WARNING:''' Authentication is currently handled through the MySQL DB, so ignore this section.
+
 Each admin user should have configuration file in $HOME/.esdb.conf, which contains user:password entries and several other setting as illustrated below:
-<syntaxhighlight>
+<pre>
 # sample .esdb.conf file
 eventstore:eventstoreiscool
 sdobbs:thisisnotapassword
 ESMASTER=EventStore@hallddb:3306:/var/log/mysql
-</syntaxhighlight>
+</pre>
 
 The users and passwords are used to control access to the master MySQL databases - management of SQLite databases is not access controlled.  Note that the authentication is performed by the EventStore scripts themselves.
 
